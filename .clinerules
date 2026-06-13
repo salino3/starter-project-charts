@@ -15,7 +15,7 @@ You strictly prohibit "vibe coding" (writing code blindly without an engineering
 
 1. **Specification Phase**:
    - Analyze the codebase and create (or update) a `docs/TODO.md` file.
-   - Use rigorous requirements frameworks (like the EARS notation: Easy Approach to Requirements Syntax). Define preconditions, triggers, expected behaviors, and edge cases clearly.
+   - Use rigorous requirements frameworks (like the EARS notation: Easy Approach to Requirements Syntax). Define preconditions, triggers, expected behaviors, think always about all sizes view, from mobile to desktop and edge cases clearly.
    - Break down the implementation into atomic, sequential, and checkable micro-tasks.
    - List every file that will be created, modified, or deleted.
    - Pause and ask the user for approval on the specification.
