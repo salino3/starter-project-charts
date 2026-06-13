@@ -24,7 +24,7 @@ save-codes
 # misc
 .DS_Store
 *.pem
-
+docs
 # debug
 npm-debug.log*
 yarn-debug.log*
