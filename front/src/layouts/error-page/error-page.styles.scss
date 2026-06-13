@@ -52,4 +52,20 @@
       }
     }
   }
+
+  @media (max-width: 576px) {
+    padding: 1rem;
+
+    .error-card {
+      padding: 2rem 1.5rem;
+
+      .error-code {
+        font-size: 4.5rem;
+      }
+
+      h2 {
+        font-size: 1.5rem;
+      }
+    }
+  }
 }

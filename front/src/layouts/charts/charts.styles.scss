@@ -115,4 +115,25 @@
       }
     }
   }
+
+  @media (max-width: 576px) {
+    .charts-header {
+      flex-direction: column;
+      gap: 1rem;
+      padding: 1rem;
+      text-align: center;
+    }
+
+    .charts-content {
+      padding: 1rem;
+
+      .card {
+        padding: 1.25rem;
+
+        .charts-placeholder-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    }
+  }
 }
