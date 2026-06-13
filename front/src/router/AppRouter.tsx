@@ -1,6 +1,6 @@
 import React, { lazy, Suspense } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { ROUTE_PATHS } from "./routes.interface";
+import { ROUTE_PATHS, type AppRoute } from "./routes.interface";
 
 // Lazy load the layout components
 const DashboardLayout = lazy(
@@ -20,13 +20,19 @@ const LoadingFallback: React.FC = () => (
   </div>
 );
 
+const routes: AppRoute[] = [
+  { path: ROUTE_PATHS.DASHBOARD, element: <DashboardLayout /> },
+  { path: ROUTE_PATHS.CHARTS, element: <ChartsLayout /> },
+];
+
 const AppRouter: React.FC = () => {
   return (
     <BrowserRouter>
       <Suspense fallback={<LoadingFallback />}>
         <Routes>
-          <Route path={ROUTE_PATHS.DASHBOARD} element={<DashboardLayout />} />
-          <Route path={ROUTE_PATHS.CHARTS} element={<ChartsLayout />} />
+          {routes.map((route: AppRoute) => (
+            <Route key={route.path} path={route.path} element={route.element} />
+          ))}
           <Route path={ROUTE_PATHS.ERROR_PAGE} element={<ErrorPageLayout />} />
         </Routes>
       </Suspense>
