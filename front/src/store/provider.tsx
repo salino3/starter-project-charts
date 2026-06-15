@@ -11,7 +11,7 @@ export const useProvider = create<PropsProvider>()(
       theme: Theme.light,
       changeGlobalColors() {
         set((state) => {
-          state.theme = state.theme === "dark" ? "light" : "dark";
+          state.theme = state.theme === Theme.dark ? Theme.light : Theme.dark;
         });
       },
     })),
