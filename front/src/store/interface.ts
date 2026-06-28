@@ -4,7 +4,7 @@ export const Theme = {
 } as const;
 
 // Derive the type from the object for use those values as types
-export type Theme = (typeof Theme)[keyof typeof Theme];
+export type ThemeEnum = (typeof Theme)[keyof typeof Theme];
 
 export interface PropsCurrentUser {
   id?: number;
@@ -18,6 +18,6 @@ export interface PropsCurrentUser {
 
 export interface PropsProvider {
   currentUser: PropsCurrentUser | null;
-  theme: Theme;
+  theme: ThemeEnum;
   changeGlobalColors(): void;
 }

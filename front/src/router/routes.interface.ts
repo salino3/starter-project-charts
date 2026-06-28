@@ -1,14 +1,18 @@
 import React from "react";
 
+export interface RoutePaths {
+  DASHBOARD: string;
+  CHARTS: string;
+  ERROR_PAGE: string;
+}
+
+export const ROUTE_PATHS: RoutePaths = {
+  DASHBOARD: "/",
+  CHARTS: "/charts",
+  ERROR_PAGE: "*",
+};
+
 export interface AppRoute {
   path: string;
   element: React.ReactNode;
 }
-
-export const ROUTE_PATHS = {
-  DASHBOARD: "/",
-  CHARTS: "/charts",
-  ERROR_PAGE: "*",
-} as const;
-
-export type RoutePathKeys = keyof typeof ROUTE_PATHS;
