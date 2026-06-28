@@ -81,6 +81,7 @@ export const ModalApp: React.FC<Props> = ({
 
   if (!showModal) return null;
 
+  // Still with 'createPortal' the component has Event Bubbling effect with father component
   return createPortal(
     <div className="rootModalApp" onClick={() => setShowModal(false)}>
       <div
