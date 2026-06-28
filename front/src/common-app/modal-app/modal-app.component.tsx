@@ -4,6 +4,10 @@ import React, {
   type Dispatch,
   type SetStateAction,
 } from "react";
+import {
+  // ReactDOM old import for createPortal
+  createPortal,
+} from "react-dom";
 import "./modal-app.styles.scss";
 
 interface Props {
@@ -77,7 +81,7 @@ export const ModalApp: React.FC<Props> = ({
 
   if (!showModal) return null;
 
-  return (
+  return createPortal(
     <div className="rootModalApp" onClick={() => setShowModal(false)}>
       <div
         ref={modalRef}
@@ -110,6 +114,7 @@ export const ModalApp: React.FC<Props> = ({
         </header>
         <div className="content">{children}</div>
       </div>
-    </div>
+    </div>,
+    document.getElementById("modal-root") ?? document.body,
   );
 };
