@@ -1,8 +1,10 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import { ModalApp } from "../../common-app";
 import "./error-page.styles.scss";
 
 const ErrorPageLayout: React.FC = () => {
+  const [showModal, setShowModal] = useState<boolean>(false);
   return (
     <div className="error-page-layout">
       <div className="error-card">
@@ -12,7 +14,18 @@ const ErrorPageLayout: React.FC = () => {
         <Link to="/" className="back-home-btn">
           Go Back Home
         </Link>
+
+        <button onClick={() => setShowModal(true)} className="modal-btn">
+          Show modal
+        </button>
       </div>
+      <ModalApp
+        showModal={showModal}
+        setShowModal={setShowModal}
+        title="Modal Error Page"
+      >
+        ¡Hola!
+      </ModalApp>
     </div>
   );
 };
