@@ -7,13 +7,15 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+
 node_modules
 dist
 dist-ssr
 *.local
-
+.save-code
 # Editor directories and files
 .vscode/*
+.vite
 !.vscode/extensions.json
 .idea
 .DS_Store
