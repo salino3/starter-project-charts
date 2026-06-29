@@ -15,7 +15,11 @@ export function useResizeObserver<T extends HTMLElement>(): [
     height: 0,
   });
 
+  //
   useEffect(() => {
+    // Cache the current element to safely unobserve it in the cleanup function
+    const currentRef = ref.current;
+
     const observer = new ResizeObserver((entries) => {
       if (entries[0]) {
         const { width, height } = entries[0].contentRect;
@@ -23,13 +27,13 @@ export function useResizeObserver<T extends HTMLElement>(): [
       }
     });
 
-    if (ref.current) {
-      observer.observe(ref.current);
+    if (currentRef) {
+      observer.observe(currentRef);
     }
 
     return () => {
-      if (ref.current) {
-        observer.unobserve(ref.current);
+      if (currentRef) {
+        observer.unobserve(currentRef);
       }
     };
   }, []);
